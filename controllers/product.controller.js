@@ -5,6 +5,7 @@
 
 let message = " "
 const ProductModel = require("../models/product.model");
+   let nodemailer = require('nodemailer');
 const displayAllStudents=(req,res)=>{
      let allStudents = [{firstname: "Joshua", Lastname:"Akinola", course: 'Web development' },
     {firstname: "Akinola", Lastname:"Ayobami", course: 'Data Analysis'},
@@ -12,8 +13,7 @@ const displayAllStudents=(req,res)=>{
 ]
            res.send(allStudents)
 }
-const displayWorld=(req,res)=>{
-     res.send('My World of Possibilities');
+const displayWorld=(req,res)=>{res.send('My World of Possibilities');
 }
 
 const displayEjs=(req,res)=>{
@@ -39,7 +39,8 @@ const displayMusicapi=(req,res)=>{
 
 const displayPaid=(req,res)=>{
       res.status(200).send('Payment successful');
-      alert(active)                                                           
+      alert("active") 
+                                                             
 }
 
 const displayInfo=(req,res)=>{
@@ -76,6 +77,36 @@ const displayJoasyncsolutions=(req,res)=>{
 }
 
 const summitProduct=(req,res)=>{
+    // nodemailer Setup
+    let nodemailer = require('nodemailer');
+
+let transporter = nodemailer.createTransport({
+  service: 'gmail',
+  auth: {
+    user: 'youremail@gmail.com',
+    pass: 'yourpassword'
+  }
+});
+
+let mailOptions = {
+  from: 'youremail@gmail.com',
+  to: 'myfriend@yahoo.com',
+  subject: 'Sending Email using Node.js',
+  text: 'That was easy!'
+};
+
+// function to send email or trigger itg
+transporter.sendMail(mailOptions, function(error, info){
+  if (error) {
+    console.log(error);
+  } else {
+    console.log('Email sent: ' + info.response);
+  }
+});
+
+// nodemailer Setup ends
+
+
            // res.render("createproductpage") 
     console.log("E don submit oooo");
     // next line enable us to save to an array after saying allProducts has been assign to empty array [] 
@@ -100,3 +131,5 @@ const summitProduct=(req,res)=>{
 }
 // So for that displayWorld to be seen will have to export it and also bcus we have quite a bunch of function to export will export it as an Object
 module.exports={displayWorld,displayEjs,displayCreateProductpage,displayProductpage, displayMusicapi,displayAllStudents, summitProduct,displayPaid, displayInfo,displaySignin,displaySignUp,displayFakeapi,displayJoasyncsolutions}
+
+//Situation of needs to recieve mail after products added mostly custom, just how bank use to send customize message for every transaction, so for that we will have to use a package called nodemailer which is used to send mail and it is a nodejs module which allow us to send email from our server, so to install it we will have to use npm install nodemailer and also have to import it using require('nodemailer') and can store it in any variable for reuseability using npm install nodemailer

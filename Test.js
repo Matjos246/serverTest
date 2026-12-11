@@ -1,9 +1,10 @@
 console.log('My world ');
+
 const express=require ('express')
 const ejs=require ('ejs')
 const mongoose=require ('mongoose')
 const App = express();
-const ProductModel = require("./models/product.model")
+// const ProductModel = require("./models/product.model")
 App.set("view engine","ejs")
 let PORT= 5000;
 //this there is a package called body parser use to do is that instead of displaying all what is in the req, when is being make use of , it will only display what is in .body and in older express ejs version it will have to be install unlike recent version which is now inbuilt and to initial it.
@@ -25,6 +26,8 @@ let PORT= 5000;
 
             // Middleware
         App.use("/product", ProductRouter)
+          App.use("/Joasync", ProductRouter)
+           App.use("/", ProductRouter)
 
         mongoose.connect(URI)
         // And the process is Asynchronous,meaning we have to either use Async and await or .then block so as to have access to know whether it has connected to the database if uses .then , we uses .catch block to track if there is error(and to able to successfully connected will have to be internet connected)
@@ -54,8 +57,7 @@ let PORT= 5000;
 // ]
 //App.get (path,callback)
 //http://localhost:5000 furthermore if open normal javascript or react and use fetch/axios, and type the address will definitely show what is the  RES. , like sending back a JSON 
-let allProducts= []
-let message = " "
+4
 
 //                                   
 //What is being creating here is known as API ENDPOINT Now API ENDPOINT FOR LOCALHOST 5000 so there is now API endpoint in express for localhost port 5000 "/" and localhost port 5000 '/Info' and also not only string can be pass/send array of obj can also be pass, moreover just as in react app we have to start a server using npm run dev, as well in node app, need to create that also to start a sserver in an express applications which start with using app.listen() which we can use node for the running of the js file , node index.js
