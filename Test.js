@@ -23,7 +23,6 @@ let PORT= 5000;
 
         // To handle our routing will use  App.use() , then have to export it, using module.exports = router  to have access to it and will also have to import it there too using require( ) and can store it in any variable for reuseability
             const ProductRouter= require("./routes/product.route")
-
             // Middleware
         App.use("/product", ProductRouter)
           App.use("/Joasync", ProductRouter)
@@ -37,7 +36,6 @@ let PORT= 5000;
         .catch((err)=>{
             console.log("mongodb no connect");  
         })
-
         App.get("/SignUp",(req, res)=>{
       res.sendFile(__dirname+"/SignUp.html") 
      console.log(__dirname+"/SignUp.html");

@@ -12,3 +12,5 @@ const mongoose=require ('mongoose')
         const ProductModel = mongoose.model("product_collections",ProductSchema);
 
         module.exports = ProductModel
+
+

@@ -2,10 +2,10 @@
 //  Basically the goal of this page is to modularize all the functions to this pages .... eg router.get("/musicApi" , (req, res)=>{
 //     res.send(musicApi)
 // })
-
+let nodemailer = require('nodemailer');
 let message = " "
 const ProductModel = require("../models/product.model");
-   let nodemailer = require('nodemailer');
+  //  let nodemailer = require('nodemailer');
 const displayAllStudents=(req,res)=>{
      let allStudents = [{firstname: "Joshua", Lastname:"Akinola", course: 'Web development' },
     {firstname: "Akinola", Lastname:"Ayobami", course: 'Data Analysis'},
@@ -79,23 +79,27 @@ const displayJoasyncsolutions=(req,res)=>{
 const summitProduct=(req,res)=>{
     // nodemailer Setup
     let nodemailer = require('nodemailer');
-
+    // transporter is simply a variable that will hold the configuration of the email service we want to use, in this case we are using gmail and also the authentication of the email we want to use to send the mail and also the password of that email, so for that we will have to create an email and also generate an app password for that email and also have to enable less secure app access in the security settings of that email
 let transporter = nodemailer.createTransport({
   service: 'gmail',
   auth: {
-    user: 'youremail@gmail.com',
-    pass: 'yourpassword'
+    // gmail account and as for the password not the regular password instead the app password generated for that email and also have to enable less secure app access in the security settings of that email and two factor authentication has to be enabled for that email before generating the app password 
+    user: 'ayobamiakinola96@gmail.com',
+    pass: 'udszjphwkewdsyth'
   }
 });
 
 let mailOptions = {
-  from: 'youremail@gmail.com',
-  to: 'myfriend@yahoo.com',
-  subject: 'Sending Email using Node.js',
-  text: 'That was easy!'
+  from: 'ayobamiakinola96@gmail.com',
+   to: 'matjos246@gmail.com',
+  // also if is in a case of sending mail to multiple recipients can use array of email addresses instead of a single email address
+   to: ['matjos246@gmail.com', 'ayobamiakinola96@gmail.com', 'akinlolutenten@gmail.com',"seydami13@gmail.com"],
+//  So whatever the user typed in the productName input field will be sent as the subject of the email and also the text of the email will be a congratulatory message for creating a new product
+  subject: `Sending Email using Node.js using Nodemailer ${req.body.productName}`,
+  text: '#Congratulations you have created a new products!',
 };
 
-// function to send email or trigger itg
+// function to send email or trigger it, generally transporter is a credential to send the mail and also more of which types of mail to use like gmail,hotmail,yahoomail or outlook etc all this information has to go to transporter and the other information thats goes into the transpoerter is the authentication basically reason for that is to verify the authorize and owner of the acct
 transporter.sendMail(mailOptions, function(error, info){
   if (error) {
     console.log(error);
@@ -104,9 +108,8 @@ transporter.sendMail(mailOptions, function(error, info){
   }
 });
 
+// res.redirect("/product/createProduct")
 // nodemailer Setup ends
-
-
            // res.render("createproductpage") 
     console.log("E don submit oooo");
     // next line enable us to save to an array after saying allProducts has been assign to empty array [] 
@@ -131,5 +134,4 @@ transporter.sendMail(mailOptions, function(error, info){
 }
 // So for that displayWorld to be seen will have to export it and also bcus we have quite a bunch of function to export will export it as an Object
 module.exports={displayWorld,displayEjs,displayCreateProductpage,displayProductpage, displayMusicapi,displayAllStudents, summitProduct,displayPaid, displayInfo,displaySignin,displaySignUp,displayFakeapi,displayJoasyncsolutions}
-
 //Situation of needs to recieve mail after products added mostly custom, just how bank use to send customize message for every transaction, so for that we will have to use a package called nodemailer which is used to send mail and it is a nodejs module which allow us to send email from our server, so to install it we will have to use npm install nodemailer and also have to import it using require('nodemailer') and can store it in any variable for reuseability using npm install nodemailer
