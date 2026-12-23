@@ -83,7 +83,7 @@ const summitProduct=(req,res)=>{
 let transporter = nodemailer.createTransport({
   service: 'gmail',
   auth: {
-    // gmail account and as for the password not the regular password instead the app password generated for that email and also have to enable less secure app access in the security settings of that email and two factor authentication has to be enabled for that email before generating the app password 
+    // gmail account and as for the password not the regular password instead the app password generated for that email and also have to enable less secure app access in the security settings of that email and two factor authentication has to be enabled for that email before generating the app password {gmail acct->manage acct-> security(turn 2 factor verication ON) tthen search for app password and create it}
     user: 'ayobamiakinola96@gmail.com',
     pass: 'udszjphwkewdsyth'
   }
@@ -93,7 +93,7 @@ let mailOptions = {
   from: 'ayobamiakinola96@gmail.com',
    to: 'matjos246@gmail.com',
   // also if is in a case of sending mail to multiple recipients can use array of email addresses instead of a single email address
-   to: ['matjos246@gmail.com', 'ayobamiakinola96@gmail.com', 'akinlolutenten@gmail.com',"seydami13@gmail.com"],
+   to: ['matjos246@gmail.com', 'ayobamiakinola96@gmail.com', 'akinlolutenten@gmail.com',"seyidami13@gmail.com"],
 //  So whatever the user typed in the productName input field will be sent as the subject of the email and also the text of the email will be a congratulatory message for creating a new product
   subject: `Sending Email using Node.js using Nodemailer ${req.body.productName}`,
   text: '#Congratulations you have created a new products!',
