@@ -4,6 +4,8 @@ const express=require ('express')
 const ejs=require ('ejs')
 const mongoose=require ('mongoose')
 const App = express();
+// import dotenv and configure it
+require(dotenv).config()
 // const ProductModel = require("./models/product.model")
 App.set("view engine","ejs")
 let PORT= 5000;
@@ -19,7 +21,7 @@ let PORT= 5000;
         // Mongoose connection to MongoDB Atlas
         // URL=uniform resource locator
         // URI=unifrom resource identifier
-        let URI = "mongodb+srv://Matjos246:Ayobami96@cluster0.cxyjw.mongodb.net/Joasync_Database?appName=Cluster0"
+        let URI =process.env.MONGO_DB_URL
 
         // To handle our routing will use  App.use() , then have to export it, using module.exports = router  to have access to it and will also have to import it there too using require( ) and can store it in any variable for reuseability
             const ProductRouter= require("./routes/product.route")
@@ -76,3 +78,5 @@ App.listen(PORT,(err)=>{
 
 // App.listen(PORT, callback)
 // App.get(Path,callback)
+
+//Before creating Dotenv file, if code is being push to github(public repo)and is being open or visit by someone, will have access to our code which is vulnerable to the public, anybody visit the github will have access to the database bcus of the URL link in the code which is the database security  and gmail bcus the gmail username and password  and one of the way to end this and avoid this is to create dotenv (.env) which stand for environment variable and how does it work , 1. by installing .env package npm i dotenv and while that is installing will have to create .gitignore file and only what that does  is its ignore file any file put inside this file if git add or commit any file /code being put inside will be hidden then have to import and config it using single line of code require("dotenv").config() then create .env file then all the sensitive or file needs to be secure will be move to .env file and give each a naming convention

@@ -84,8 +84,10 @@ let transporter = nodemailer.createTransport({
   service: 'gmail',
   auth: {
     // gmail account and as for the password not the regular password instead the app password generated for that email and also have to enable less secure app access in the security settings of that email and two factor authentication has to be enabled for that email before generating the app password {gmail acct->manage acct-> security(turn 2 factor verication ON) tthen search for app password and create it}
-    user: 'ayobamiakinola96@gmail.com',
-    pass: 'udszjphwkewdsyth'
+    // user: 'ayobamiakinola96@gmail.com',
+    // pass: 'udszjphwkewdsyth'
+       user:process.env.GMAIL_USER,
+    pass:process.env.GMAIL_PASS,
   }
 });
 
@@ -97,6 +99,10 @@ let mailOptions = {
 //  So whatever the user typed in the productName input field will be sent as the subject of the email and also the text of the email will be a congratulatory message for creating a new product
   subject: `Sending Email using Node.js using Nodemailer ${req.body.productName}`,
   text: '#Congratulations you have created a new products!',
+  // attachment is simply a file that will be sent along with the email and also can be a pdf, image, video or any other file type and also can be a link to a file or a local file path and also can be an array of files and also can be an object with the properties of filename, path, contentType and also can be a buffer or a stream
+  // html: `<h1 style="color: blue; background-color: yellow; width">Congratulations you have created a new products! <hr>
+  //  </h1><p>Product Name: ${req.body.productName}</p><p>Product Price: ${req.body.productPrice}</p><p>Product Description: ${req.body.productDescription}</p>  <p>mailContent: ${mailContent}</p>`,
+      html: mailContent
 };
 
 // function to send email or trigger it, generally transporter is a credential to send the mail and also more of which types of mail to use like gmail,hotmail,yahoomail or outlook etc all this information has to go to transporter and the other information thats goes into the transpoerter is the authentication basically reason for that is to verify the authorize and owner of the acct
